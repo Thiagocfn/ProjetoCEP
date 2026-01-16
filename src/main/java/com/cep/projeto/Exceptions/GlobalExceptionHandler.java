@@ -53,12 +53,15 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleArgumentNotValid(
+            MethodArgumentNotValidException ex,
             HttpServletRequest request) {
 
-        String msg = String.format(
-                "O nome fornecido deve ter entre 3 e 50 caracteres"
-        );
-
+        String msg = ex.getBindingResult()
+                .getFieldErrors()
+                .stream()
+                .map(error -> String.format("%s: %s", error.getField(), error.getDefaultMessage()))
+                .distinct()
+                .collect(java.util.stream.Collectors.joining("; "));
 
         ErrorResponse error = new ErrorResponse(
                 HttpStatus.BAD_REQUEST.value(),

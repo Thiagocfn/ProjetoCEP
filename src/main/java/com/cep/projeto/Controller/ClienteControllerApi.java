@@ -50,7 +50,7 @@ public interface ClienteControllerApi {
                             schema = @Schema(implementation = ErrorResponse.class)
                     ))
     })
-    public ClienteModelResponse atualizarCliente(@PathVariable Long id, @RequestBody ClienteDTO cliente);
+    public ClienteModelResponse atualizarCliente(@PathVariable Long id, @Valid @RequestBody ClienteDTO cliente);
 
     @DeleteMapping("/DeletarPor/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
